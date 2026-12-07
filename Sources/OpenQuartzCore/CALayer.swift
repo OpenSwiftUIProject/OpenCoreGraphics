@@ -3,7 +3,19 @@
 //  OpenCoreGraphics
 //
 //  Created by Kyle on 1/11/26.
-//  Status: Empty
+
+public struct CALayerContentsFormat: RawRepresentable, Equatable, Hashable, Sendable {
+    public let rawValue: String
+
+    public init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    public static let RGBA8Uint = CALayerContentsFormat(rawValue: "RGBA8")
+    public static let RGBA16Float = CALayerContentsFormat(rawValue: "RGBAh")
+    public static let gray8Uint = CALayerContentsFormat(rawValue: "Gray8")
+    public static let automatic = CALayerContentsFormat(rawValue: "Automatic")
+}
 
 open class CALayer {
     public init() {}
@@ -13,6 +25,8 @@ open class CALayer {
     open var contents: CGImage?
 
     open var contentsScale: CGFloat = 1.0
+
+    open var contentsFormat: CALayerContentsFormat = .RGBA8Uint
 }
 
 extension CALayer: Hashable {
